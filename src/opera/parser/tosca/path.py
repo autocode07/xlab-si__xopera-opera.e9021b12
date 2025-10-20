@@ -39,11 +39,11 @@ class Path(String):
 
         while pos < len(parts):
             if parts[pos] == ".." and parts[pos - 1] != "..":
+                pos += 1
+            else:
                 del parts[pos]
                 del parts[pos - 1]
                 pos = max(pos - 1, 1)
-            else:
-                pos += 1
 
         return pathlib.PurePath(*parts)
 
