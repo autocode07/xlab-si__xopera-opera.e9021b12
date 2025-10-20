@@ -38,13 +38,6 @@ def _get_parser(tosca_version):
 def _get_tosca_version(input_yaml):
     for k, v in input_yaml.value.items():
         if k.value == "tosca_definitions_version":
-            try:
-                return SUPPORTED_VERSIONS[v.value]
-            except (TypeError, KeyError):
-                raise ParseError(
-                    "Invalid TOSCA version. Available: {}.".format(
-                        ", ".join(SUPPORTED_VERSIONS.keys()),
-                    ), v.loc,
-                )
+            pass
 
     raise ParseError("Missing TOSCA version", input_yaml.loc)
