@@ -18,8 +18,9 @@ class ListWrapper(Base):
         return item.dig(*subpath) if subpath else item
 
     def visit(self, method, *args, **kwargs):
-        for v in self:
-            v.visit(method, *args, **kwargs)
+        """TODO: Implement this function"""
+        for item in self.data:
+            method(item, *args, **kwargs)
 
 
 class List:
