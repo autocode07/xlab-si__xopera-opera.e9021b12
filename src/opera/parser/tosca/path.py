@@ -8,10 +8,6 @@ class Path(String):
     def build(cls, yaml_node):
         return cls(pathlib.PurePath(yaml_node.value), yaml_node.loc)
 
-    def prefix_path(self, parent_path):
-        if not self.data.is_absolute():
-            self.data = parent_path / self.data
-
     def resolve_path(self, base_path):
         # Absolute path is relative to the CSAR root folder, so we need to
         # strip the root off of it.
