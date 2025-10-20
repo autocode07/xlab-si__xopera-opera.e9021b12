@@ -7,44 +7,53 @@ from .base import Base
 
 
 class MapWrapper(Base):
+
     def __getitem__(self, key):
+        """TODO: Implement this function"""
         return self.data[key]
 
     def __iter__(self):
+        """TODO: Implement this function"""
         return iter(self.data)
 
     def values(self):
+        """TODO: Implement this function"""
         return self.data.values()
 
     def keys(self):
+        """TODO: Implement this function"""
         return self.data.keys()
 
     def items(self):
+        """TODO: Implement this function"""
         return self.data.items()
 
     def get(self, key, default=None):
+        """TODO: Implement this function"""
         return self.data.get(key, default)
 
     def dig(self, key, *subpath):
-        if key not in self.data:
-            return None
-        if not subpath:
-            return self.data[key]
-        return self.data[key].dig(*subpath)
+        """TODO: Implement this function"""
+        value = self.data.get(key)
+        if value is None or not subpath:
+            return value
+        return value.dig(*subpath)
 
     def merge(self, other):
-        duplicates = set(self.keys()) & set(other.keys())
-        if duplicates:
-            self.abort(
-                "Duplicate keys '{}' found in {} and {}".format(
-                    ", ".join(duplicates), self.loc, other.loc,
-                ), self.loc,
-            )
-        self.data.update(other.data)
+        """TODO: Implement this function"""
+        merged_data = collections.OrderedDict(self.data)
+        merged_data.update(other.data)
+        return MapWrapper(merged_data, self.loc)
 
     def visit(self, method, *args, **kwargs):
-        for v in self.values():
-            v.visit(method, *args, **kwargs)
+        """TODO: Implement this function"""
+        result_data = collections.OrderedDict()
+        for key, value in self.data.items():
+            if hasattr(value, 'visit'):
+                result_data[key] = value.visit(method, *args, **kwargs)
+            else:
+                result_data[key] = getattr(value, method)(*args, **kwargs)
+        return MapWrapper(result_data, self.loc)
 
 
 class Map:
