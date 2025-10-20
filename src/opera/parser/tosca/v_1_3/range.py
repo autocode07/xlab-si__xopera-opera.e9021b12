@@ -11,7 +11,7 @@ from ..base import Base
 #  2. Python's bool type subclasses int, which makes isinstance(False, int)
 #     truthy. Thsi is why we have separate checks for bool.
 
-class Range(Base):
+class Range():
     @classmethod
     def validate(cls, yaml_node):
         if not isinstance(yaml_node.value, list) or len(yaml_node.value) != 2:
